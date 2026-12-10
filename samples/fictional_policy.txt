@@ -1,0 +1,3 @@
+Fictional banking model risk policy (synthetic demonstration only)
+Version 1.0
+AI application owners should record model purpose, version, evaluation results and documented limitations. Security analysts should investigate instruction-override indicators before a deployment review. Reviewers should assess privacy risks, validate evidence and record review decisions. Monitoring teams should investigate material distribution changes and document remediation. No automated score constitutes production approval.

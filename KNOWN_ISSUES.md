@@ -1,0 +1,9 @@
+# Known limitations — 2.0
+
+- Real browser E2E blocked by managed Chromium policy; Windows and macOS execution and CI/Docker not verified.
+- Local HTTP only (no TLS), host OS owner can access/alter all local databases, logs and files. No remote deployment, enterprise SSO, MFA, account recovery service or external identity provider. Role restrictions apply to writes and user list; all authenticated workspace roles can read workspace assessment data. No field-level ACL. Local CLI operator is privileged. Generated bootstrap credentials appear once in terminal/container logs.
+- SQLite isolated per workspace; no PostgreSQL, pgvector or distributed storage. No production load tests. SQLite backup/migration is manual. No historical incident backfill. Limited recent history UI, no full pagination.
+- Alerts generated for newly saved assessments and analysis batches; not a continuous remote telemetry collector or periodic model drift monitor. Acknowledgment does not resolve risk.
+- Live Ollama chat and embeddings are optional, disabled by default, and tested with simulated provider functions only. No LangGraph dependency, autonomous agent tool execution or independently calibrated LLM judge. Two-stage bounded analyst/reviewer workflow is not eight autonomous agents. No guarantee of groundedness; source IDs are validated, not entailment. Hybrid reranking limited to 48 candidates. No semantic vector index.
+- Synthetic security benchmark is very small and not representative; fairness and model lab use synthetic data. Logistic feature contributions are not SHAP. No public benchmark licensing audit or MLflow integration.
+- Pattern-based privacy filtering can miss sensitive data. No real confidential data. PDF Helvetica has limited Unicode; JSON preserves Unicode. Risk values are heuristic bounds, human attestations not independently verified. Audit records are not tamper-proof. No compliance certification.

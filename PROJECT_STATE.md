@@ -1,0 +1,5 @@
+# Project state — 2.0.0 local
+
+Upgraded from audited v1.0.1. Secure mode is default; explicit trusted-local compatibility mode. 14 dashboard templates; separate SQLite workspace data; account roles, password change, local reset, session expiry; event-driven incidents; fitted logistic baseline; optional Ollama advisory evaluation, two-stage evidence workflow and hybrid reranking. No new mandatory runtime packages. Docker and CI configuration included, not executed. 32 automated Python/HTTP tests passed before the final CLI reset addition; see final TEST_RESULTS.md for rerun evidence. Chromium localhost navigation blocked by administrator policy. Live models not available in build environment.
+
+Next: verify browser login and workflows on target OS, calibrate LLM judge and security detector against representative held-out datasets, build production identity/network controls and PostgreSQL migration if required, implement external telemetry integrations and model registry/experiment tracking.

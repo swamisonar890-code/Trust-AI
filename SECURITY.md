@@ -1,0 +1,9 @@
+# Security
+
+Loopback-only service, restricted Host and Origin, mutation token, parameterized SQL, CSP, bounded inputs and escaped UI rendering. No authentication, TLS, tenant separation or production guarantee. Keep the database private, use synthetic data, and never expose the port to a network. Pattern redaction and injection detection are partial and should not be treated as security boundaries. Imported policy content is untrusted data, not executable instructions. If you find a defect, record the reproduction with synthetic data in KNOWN_ISSUES.md; do not include secrets.
+
+Audit maintenance: quoted credential assignments and JSON-style credential keys are now detected as text patterns, malformed Unicode/JSON is rejected, and request logs omit arbitrary paths. These changes do not make the detector comprehensive or the service suitable for network exposure.
+
+## v2 changes
+
+Default authenticated local mode: PBKDF2-HMAC-SHA256 with random 32-byte salts and 600,000 iterations; random hashed session identifiers; eight-hour expiry; HttpOnly/SameSite=Strict cookie, same-origin login check, per-session CSRF token on writes. Login failures rate-limited globally per identity store (8 within a minute); local denial-of-service remains possible. Distinct per-workspace SQLite files selected only from authenticated session workspace. Usernames/workspace slugs are validated. Password changes and local operator reset revoke sessions. Roles: admin all writes; engineer application/version/assessment/analytics/scan and advisory AI; security scan/alert acknowledgment/advisory AI; compliance policy imports/reviews/alert acknowledgment/advisory AI; auditor/viewer read only except password change and logout. All workspace users can read workspace reports. No internet exposure or TLS; trusted-local mode intentionally bypasses accounts. Container config publishes loopback only. See limitations for scope.
